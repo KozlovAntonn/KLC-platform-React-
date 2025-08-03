@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "es5",                      // Настройка для старого JavaScript, ES5
+    "lib": ["dom", "esnext"],             // Библиотеки для работы с DOM и новыми возможностями JavaScript
+    "jsx": "react",                   // Включаем поддержку JSX для React
+    "moduleResolution": "node",           // Для правильного разрешения модулей
+    "strict": true,                        // Включаем строгий режим для более безопасного кода
+    "esModuleInterop": true,               // Для лучшей совместимости с импортами
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src/**/*"]                // Указываем, какие файлы нужно включать в проект
+}

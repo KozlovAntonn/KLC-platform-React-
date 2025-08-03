@@ -1,29 +1,38 @@
-import './App.css';
+// src/App.jsx
+import React from 'react';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import Menu from './Menu'; // Импорт меню
+import HomePage from './scenes/Home'; // Главная страница
+import Stories from './scenes/Stories'; // Страница Истории
+import Test from './scenes/Test'; // Страница Пройти тест
+import Settings from './scenes/Settings'; // Страница Настройки
+import Register from './scenes/Register'; // Страница Регистрации
+import Autorization from './scenes/Autorization'; // Страница Авторизации
+import HR from './scenes/HR'; // Главная страница для эйчара
+import HRstories from './scenes/HRstories.jsx'; // Главная страница для эйчара
+import Sotrudniki from './scenes/Sotrudniki.jsx'; // Сотрудники
 
-function App() {
+const App = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src="Octocat.png" className="App-logo" alt="logo" />
-        <p>
-          GitHub Codespaces <span className="heart">♥️</span> React
-        </p>
-        <p className="small">
-          Edit <code>src/App.jsx</code> and save to reload.
-        </p>
-        <p>
-          <a
-            className="App-link"
-            href="https://reactjs.org"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Learn React
-          </a>
-        </p>
-      </header>
-    </div>
+    <Router>
+      <div style={{ display: 'flex', backgroundColor: '#F4F7FE', minHeight: '80vh' }}>
+  <Menu />
+  <main style={{ flexGrow: 1, padding: 20 }}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/hr" element={<HR />} />
+            <Route path="/hrstories" element={<HRstories />} />
+            <Route path="/sotrudniki" element={<Sotrudniki />} />
+            <Route path="/stories" element={<Stories />} />
+            <Route path="/test" element={<Test />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/autorization" element={<Autorization />} />
+            <Route path="/settings" element={<Settings />} />
+          </Routes>
+        </main>
+      </div>
+    </Router>
   );
-}
+};
 
 export default App;
